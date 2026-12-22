@@ -1,284 +1,155 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>AI-Powered Intune &amp; Graph Automation Masterclass | Sujin Nelladath</title>
-<meta name="description" content="A 6-week, 36-hour live masterclass: Intune, PowerShell, Microsoft Graph API, Copilot Studio, RAG, MCP and AI agents for workplace management.">
-<style>
-:root{
-  --bg:#ffffff; --bg-alt:#f6f3ff; --card:#ffffff; --ink:#1f1f2e; --muted:#555a6e;
-  --accent:#5b2bd6; --accent-2:#3a1c8c; --accent-soft:#ece5ff; --line:#e3ddf5;
-  --hero-1:#2a1270; --hero-2:#5b2bd6; --hero-3:#0e7c9b; --on-hero:#ffffff;
-  --radius:16px; --shadow:0 10px 30px rgba(58,28,140,.10);
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#12111a; --bg-alt:#1a1828; --card:#1e1c2e; --ink:#ecebf5; --muted:#b4b2c8;
-    --accent:#a98bff; --accent-2:#c9b8ff; --accent-soft:#2b2450; --line:#2f2b45;
-    --shadow:0 10px 30px rgba(0,0,0,.35);
-  }
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px}
-a{color:var(--accent)}
-.wrap{max-inline-size:1120px;margin-inline:auto;padding-inline:24px}
-nav.top{position:sticky;inset-block-start:0;z-index:10;background:var(--bg);border-block-end:1px solid var(--line)}
-nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
-.brand{font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:.2px}
-.brand span{color:var(--accent)}
-.links{display:flex;gap:20px;flex-wrap:wrap}
-.links a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:600}
-.links a:hover{color:var(--accent)}
-.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .15s ease}
-.btn:hover{transform:translateY(-2px)}
-.btn-primary{background:var(--accent);color:#fff}
-.btn-light{background:#fff;color:var(--hero-1)}
-.btn-ghost{border:2px solid rgba(255,255,255,.7);color:var(--on-hero)}
-header.hero{background:linear-gradient(135deg,var(--hero-1) 0%,var(--hero-2) 55%,var(--hero-3) 100%);color:var(--on-hero);padding-block:88px 96px}
-.pill{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;margin-block-end:22px}
-.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.12;margin:0 0 18px;font-weight:800;max-inline-size:900px}
-.hero p.lead{font-size:clamp(1.05rem,2vw,1.3rem);max-inline-size:760px;opacity:.95;margin:0 0 30px}
-.cta-row{display:flex;gap:14px;flex-wrap:wrap}
-.tags{display:flex;flex-wrap:wrap;gap:10px;margin-block-start:36px}
-.tags span{background:rgba(255,255,255,.12);border-radius:8px;padding:6px 12px;font-size:14px;font-weight:600}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-block-start:-48px}
-.stat{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;text-align:center;border:1px solid var(--line)}
-.stat b{display:block;font-size:2rem;color:var(--accent);line-height:1.1}
-.stat small{color:var(--muted);font-weight:600}
-section{padding-block:80px}
-section.alt{background:var(--bg-alt)}
-.eyebrow{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:13px}
-h2{font-size:clamp(1.7rem,3.5vw,2.4rem);margin:8px 0 14px;line-height:1.2}
-.sub{color:var(--muted);max-inline-size:720px;margin:0 0 36px}
-.grid{display:grid;gap:20px}
-.g3{grid-template-columns:repeat(3,1fr)}
-.g2{grid-template-columns:repeat(2,1fr)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
-.card h3{margin:10px 0 8px;font-size:1.15rem}
-.card p{margin:0;color:var(--muted)}
-.icon{inline-size:46px;block-size:46px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:1.1rem}
-.check{list-style:none;padding:0;margin:0}
-.check li{padding-inline-start:32px;position:relative;margin-block-end:12px}
-.check li::before{content:"✓";position:absolute;inset-inline-start:0;inset-block-start:0;inline-size:22px;block-size:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;display:grid;place-items:center;font-weight:800;margin-block-start:3px}
-.phase{margin-block-end:34px}
-.phase-head{display:flex;align-items:center;gap:14px;margin-block-end:16px;flex-wrap:wrap}
-.phase-num{background:var(--accent);color:#fff;border-radius:10px;padding:4px 12px;font-weight:800;font-size:14px}
-.phase-head h3{margin:0;font-size:1.35rem}
-.phase-head .hrs{color:var(--muted);font-weight:600;font-size:15px}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-block-end:10px;overflow:hidden}
-summary{cursor:pointer;padding:16px 20px;font-weight:700;display:flex;justify-content:space-between;gap:12px;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary .h{color:var(--accent);white-space:nowrap;font-size:14px;background:var(--accent-soft);border-radius:999px;padding:2px 10px}
-details[open] summary{border-block-end:1px solid var(--line)}
-.mod-body{padding:14px 22px 18px}
-.mod-body ul{margin:0 0 12px;padding-inline-start:20px;color:var(--muted)}
-.lab{background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:15px}
-.lab b{color:var(--accent)}
-table{inline-size:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-th,td{padding:14px 18px;text-align:start;border-block-end:1px solid var(--line);vertical-align:top}
-th{background:var(--accent);color:#fff;font-weight:700}
-td.wk{font-weight:800;color:var(--accent);white-space:nowrap}
-.vs td:first-child{color:var(--muted)}
-.vs td:last-child{font-weight:600}
-.capstone{background:linear-gradient(135deg,var(--hero-1),var(--hero-2));color:#fff;border-radius:22px;padding:40px}
-.capstone p,.capstone li{opacity:.95}
-.capstone h2{color:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-block-start:18px}
-.chips span{background:rgba(255,255,255,.15);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
-.trainer{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:center}
-.avatar{inline-size:140px;block-size:140px;border-radius:50%;background:linear-gradient(135deg,var(--hero-2),var(--hero-3));color:#fff;display:grid;place-items:center;font-size:2.6rem;font-weight:800}
-.enroll{text-align:center}
-.enroll .card{max-inline-size:760px;margin-inline:auto;padding:44px}
-.price{font-size:2rem;font-weight:800;color:var(--accent);margin:8px 0}
-footer{padding-block:28px;border-block-start:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
-@media (max-width:900px){
-  .g3,.g2{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .links{display:none}
-  .trainer{grid-template-columns:1fr;justify-items:center;text-align:center}
-  table{font-size:15px}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore practical Microsoft Intune and Microsoft Graph automation samples.">
+  <title>Intune Genius | Script Samples</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: #17213b;
+      background: #f7f8fc;
+      line-height: 1.55;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: #5030bb; }
+    a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid #8869e5;
+      outline-offset: 3px;
+    }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .skip { position: absolute; left: 12px; top: -60px; padding: 8px; background: white; z-index: 3; }
+    .skip:focus { top: 8px; }
+    header { background: white; border-bottom: 1px solid #e8e9f2; }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { color: #1d2341; font-size: 1.15rem; font-weight: 800; text-decoration: none; }
+    .brand span { color: #6740d0; }
+    .nav-links { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: #3d4660; font-size: .92rem; font-weight: 600; text-decoration: none; }
+    .nav-links a:hover { color: #5030bb; }
+    .hero { background: linear-gradient(120deg, #211451, #5132a5 58%, #08768b); color: white; padding: 76px 0 84px; }
+    .eyebrow { font-size: .76rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .hero .eyebrow { color: #ded4ff; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.3rem); line-height: 1.08; letter-spacing: -.04em; max-width: 760px; margin: 14px 0 20px; }
+    .hero p { color: #eeebfc; max-width: 650px; font-size: 1.15rem; }
+    .button { display: inline-block; border-radius: 9px; padding: 12px 20px; font-weight: 700; text-decoration: none; }
+    .hero .button { margin-top: 16px; background: white; color: #3c247e; }
+    main { padding: 64px 0 88px; }
+    .section-label { color: #6845c1; }
+    h2 { font-size: clamp(1.9rem, 4vw, 2.5rem); letter-spacing: -.03em; margin: 7px 0; }
+    .intro { color: #5a647c; margin: 0 0 30px; }
+    .filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 250px); gap: 16px; }
+    label { display: block; font-size: .87rem; font-weight: 700; margin-bottom: 6px; }
+    input, select { font: inherit; width: 100%; padding: 12px; border: 1px solid #cbd0df; border-radius: 8px; background: white; color: #17213b; }
+    .count { color: #616a7d; font-size: .9rem; margin: 22px 0 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+    .card { background: white; border: 1px solid #e3e5ef; border-radius: 14px; padding: 26px; box-shadow: 0 8px 24px rgba(32, 29, 66, .05); }
+    .card[hidden] { display: none; }
+    .card h3 { margin: 12px 0; font-size: 1.25rem; line-height: 1.3; }
+    .card h3 a { color: #17213b; text-decoration: none; }
+    .card h3 a:hover { color: #5030bb; text-decoration: underline; }
+    .card p { color: #5a647c; }
+    .badge { display: inline-block; padding: 4px 10px; background: #f0ebff; color: #5134a0; border-radius: 20px; font-size: .75rem; font-weight: 700; }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0; }
+    .tags span { border: 1px solid #e2e4ed; border-radius: 6px; color: #4a546a; padding: 4px 8px; font-size: .78rem; }
+    .card-footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid #edf0f5; padding-top: 18px; font-size: .9rem; }
+    .card-footer a { font-weight: 700; }
+    .notice { margin-top: 28px; color: #5a647c; font-size: .9rem; }
+    .empty { color: #5a647c; padding: 20px 0; }
+    footer { border-top: 1px solid #e5e7f0; padding: 25px 0; color: #667087; font-size: .9rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 600px) {
+      nav { padding: 16px 0; align-items: flex-start; flex-direction: column; }
+      .hero { padding: 55px 0 62px; }
+      main { padding: 48px 0 64px; }
+      .filters { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
+  <a class="skip" href="#library">Skip to script library</a>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="./">Intune<span>Genius</span></a>
+      <div class="nav-links">
+        <a href="#library">Script library</a>
+        <a href="masterclass.html">Masterclass</a>
+        <a href="https://github.com/intunegenius/aiintunegraphmasterclass">GitHub</a>
+      </div>
+    </nav>
+  </header>
 
-<nav class="top"><div class="wrap">
-  <a class="brand" href="#top">AI-Powered <span>Intune</span> Masterclass</a>
-  <div class="links">
-    <a href="#outcomes">Outcomes</a><a href="#curriculum">Curriculum</a><a href="#schedule">Schedule</a><a href="#trainer">Trainer</a><a href="#enroll">Enroll</a>
-  </div>
-  <a class="btn btn-primary" href="#enroll">Reserve a seat</a>
-</div></nav>
-
-<header class="hero" id="top"><div class="wrap">
-  <span class="pill">Live, instructor-led · 6 weeks · Paid program</span>
-  <h1>AI-Powered Intune &amp; Graph Automation Masterclass</h1>
-  <p class="lead">From clicking in portals to building AI agents that manage your workplace. Master Intune automation with Microsoft Graph, then build real Copilot Studio agents, RAG assistants and MCP servers for IT operations.</p>
-  <div class="cta-row">
-    <a class="btn btn-light" href="#enroll">Enroll now</a>
-    <a class="btn btn-ghost" href="#curriculum">View curriculum</a>
-  </div>
-  <div class="tags"><span>Intune</span><span>PowerShell</span><span>Microsoft Graph API</span><span>Entra ID</span><span>Copilot Studio</span><span>RAG</span><span>MCP</span><span>AI Agents</span></div>
-</div></header>
-
-<div class="wrap">
-  <div class="stats">
-    <div class="stat"><b>6</b><small>Weeks</small></div>
-    <div class="stat"><b>36</b><small>Live hours</small></div>
-    <div class="stat"><b>15</b><small>Modules</small></div>
-    <div class="stat"><b>14</b><small>Hands-on labs + capstone</small></div>
-  </div>
-</div>
-
-<section id="why"><div class="wrap">
-  <div class="eyebrow">Why this program</div>
-  <h2>Endpoint management is becoming AI engineering</h2>
-  <p class="sub">Admins who only work in the Intune portal are being overtaken by engineers who automate with Microsoft Graph and put AI in front of their data. This masterclass takes you on that journey in six focused weeks, with a lab in every module and a capstone you can show to your manager or a hiring panel.</p>
-  <div class="grid g3">
-    <div class="card"><div class="icon">01</div><h3>Automate everything</h3><p>Replace hours of portal clicks with reusable Graph and PowerShell automation for devices, policies, apps and reports.</p></div>
-    <div class="card"><div class="icon">02</div><h3>Build real AI</h3><p>Ship a Copilot Studio helpdesk agent, a RAG knowledge assistant and your own Intune MCP server.</p></div>
-    <div class="card"><div class="icon">03</div><h3>Production-ready</h3><p>Secure it all with managed identities, least privilege, governance and responsible-AI guardrails.</p></div>
-  </div>
-</div></section>
-
-<section class="alt" id="outcomes"><div class="wrap">
-  <div class="grid g2">
-    <div>
-      <div class="eyebrow">Outcomes</div>
-      <h2>What you will be able to do</h2>
-      <ul class="check">
-        <li>Automate day-to-day Intune work with Microsoft Graph and PowerShell</li>
-        <li>Run secure, scheduled automation in Azure with managed identities and Key Vault</li>
-        <li>Build a Copilot Studio agent that answers IT questions and takes real actions</li>
-        <li>Design a RAG solution grounded in your own IT knowledge base</li>
-        <li>Build an MCP server that exposes Intune and Entra data to AI assistants</li>
-        <li>Apply security, governance and responsible-AI guardrails</li>
-        <li>Present a working, end-to-end AI workplace-management capstone</li>
-      </ul>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Practical endpoint automation</div>
+      <h1>Small scripts. Smarter Intune management.</h1>
+      <p>Find practical starting points for Microsoft Intune and Graph automation, and make them your own.</p>
+      <a class="button" href="#library">Explore the scripts</a>
     </div>
-    <div>
-      <div class="eyebrow">Who it is for</div>
-      <h2>Built for modern workplace pros</h2>
-      <ul class="check">
-        <li>Intune and endpoint administrators moving into automation and AI</li>
-        <li>Modern workplace, Microsoft 365 and Entra ID engineers</li>
-        <li>IT support leads who want to cut tickets with self-service AI</li>
-        <li>Consultants and architects delivering Copilot and AI solutions</li>
-      </ul>
-      <div class="card" style="margin-block-start:22px"><h3>Prerequisites</h3><p>Working knowledge of Intune basics and Windows administration, plus beginner-level PowerShell. No AI experience needed. Plan 2 to 3 hours a week for self-practice labs.</p></div>
+  </section>
+
+  <main class="wrap" id="library">
+    <div class="eyebrow section-label">The script library</div>
+    <h2>What will you automate today?</h2>
+    <p class="intro">Search the collection by task, product, or keyword.</p>
+
+    <div class="filters">
+      <div>
+        <label for="search">Search scripts</label>
+        <input id="search" type="search" placeholder="Try device or Graph" autocomplete="off">
+      </div>
+      <div>
+        <label for="tool">Filter by tool</label>
+        <select id="tool">
+          <option value="">All tools</option>
+          <option value="graph-powershell">Microsoft Graph PowerShell</option>
+        </select>
+      </div>
     </div>
-  </div>
-</div></section>
-
-<section id="curriculum"><div class="wrap">
-  <div class="eyebrow">Curriculum</div>
-  <h2>4 phases. 15 modules. One connected journey.</h2>
-  <p class="sub">Click any module to see what it covers and the lab you will build.</p>
-
-  <div class="phase">
-    <div class="phase-head"><span class="phase-num">Phase 1</span><h3>Foundations</h3><span class="hrs">8 hours</span></div>
-    <details><summary>Module 1: Modern Endpoint Management with Intune (refresher) <span class="h">3 hrs</span></summary><div class="mod-body"><ul><li>Intune architecture and integration with Microsoft 365 and Entra ID</li><li>Enrollment: Autopilot, iOS/iPadOS, Android, macOS</li><li>Settings Catalog, security baselines and compliance with Conditional Access</li><li>App lifecycle, proactive remediations, Endpoint analytics, RBAC and scope tags</li></ul><div class="lab"><b>Lab:</b> deploy a configuration and compliance baseline and publish a Win32 app.</div></div></details>
-    <details><summary>Module 2: PowerShell for Endpoint Engineers <span class="h">3 hrs</span></summary><div class="mod-body"><ul><li>Cmdlets, pipeline, objects, arrays, hash tables, loops and functions</li><li>Error handling, logging and reusable modules</li><li>Secure secret handling; VS Code, Git and AI coding assistants</li></ul><div class="lab"><b>Lab:</b> build a device-inventory script with logging and error handling.</div></div></details>
-    <details><summary>Module 3: Microsoft Entra ID and Zero Trust <span class="h">2 hrs</span></summary><div class="mod-body"><ul><li>Users, groups, dynamic groups and devices</li><li>Conditional Access, RBAC and PIM</li><li>App registrations, certificates and managed identities; least-privilege design</li></ul><div class="lab"><b>Lab:</b> register an app with least-privilege Graph permissions and certificate auth.</div></div></details>
-  </div>
-
-  <div class="phase">
-    <div class="phase-head"><span class="phase-num">Phase 2</span><h3>Automation Engineering</h3><span class="hrs">10 hours</span></div>
-    <details><summary>Module 4: Microsoft Graph API Deep Dive <span class="h">3 hrs</span></summary><div class="mod-body"><ul><li>Resources, endpoints, v1.0 vs beta; OAuth 2.0 delegated vs application permissions</li><li>Graph Explorer and Postman</li><li>Filter, select, expand, paging, batching, throttling and error handling</li></ul><div class="lab"><b>Lab:</b> build a Postman collection to manage users, groups and devices.</div></div></details>
-    <details><summary>Module 5: Intune Automation with Graph and PowerShell <span class="h">4 hrs</span></summary><div class="mod-body"><ul><li>Graph PowerShell SDK and Entra PowerShell</li><li>Device actions, policy assignment and app deployment at scale</li><li>Intune reports via Graph; configuration backup as code</li></ul><div class="lab"><b>Lab:</b> an automation toolkit that backs up policies and builds a compliance report.</div></div></details>
-    <details><summary>Module 6: Production Automation in Azure <span class="h">2 hrs</span></summary><div class="mod-body"><ul><li>Azure Automation runbooks and Azure Functions</li><li>Managed identities and Key Vault; Power Automate and Logic Apps</li><li>Scheduling, monitoring and alerting with Log Analytics</li></ul><div class="lab"><b>Lab:</b> a scheduled runbook that flags non-compliant devices and alerts in Teams.</div></div></details>
-    <details><summary>Module 7: Graph Connectors and Copilot Extensibility <span class="h">1 hr</span></summary><div class="mod-body"><ul><li>Microsoft 365 Copilot connectors: setup, schema, indexing and permissions</li><li>Bringing IT knowledge bases and ticketing data into Copilot</li></ul><div class="lab"><b>Lab:</b> index an IT knowledge base so Copilot can answer from it.</div></div></details>
-  </div>
-
-  <div class="phase">
-    <div class="phase-head"><span class="phase-num">Phase 3</span><h3>AI for Workplace Management</h3><span class="hrs">16 hours</span></div>
-    <details><summary>Module 8: AI Foundations for IT Professionals <span class="h">2 hrs</span></summary><div class="mod-body"><ul><li>LLMs, tokens, context windows and model choice</li><li>Prompt engineering for IT tasks; Azure OpenAI and Microsoft Foundry</li><li>Embeddings, function calling and structured output from PowerShell and Python</li></ul><div class="lab"><b>Lab:</b> summarise Intune compliance data in plain language with an AI model.</div></div></details>
-    <details><summary>Module 9: Copilot in the Microsoft Admin Stack <span class="h">1 hr</span></summary><div class="mod-body"><ul><li>Microsoft 365 Copilot, Copilot in Intune and Security Copilot</li><li>Where built-in Copilot stops and custom agents begin</li></ul><div class="lab"><b>Lab:</b> Copilot-assisted troubleshooting validated with Graph.</div></div></details>
-    <details><summary>Module 10: Retrieval-Augmented Generation (RAG) <span class="h">3 hrs</span></summary><div class="mod-body"><ul><li>RAG architecture, chunking and metadata</li><li>Embeddings and vector search with Azure AI Search</li><li>Grounding, citations, evaluation and security trimming</li></ul><div class="lab"><b>Lab:</b> a RAG assistant that answers device-support questions from your runbooks.</div></div></details>
-    <details><summary>Module 11: Building IT Agents with Copilot Studio <span class="h">4 hrs</span></summary><div class="mod-body"><ul><li>Agents, topics, knowledge and generative orchestration</li><li>Actions with Power Automate, connectors and Graph</li><li>Authentication, publishing to Teams and Microsoft 365 Copilot, analytics</li></ul><div class="lab"><b>Lab:</b> an IT helpdesk agent that answers questions and triggers a device sync with approval.</div></div></details>
-    <details><summary>Module 12: Model Context Protocol (MCP) <span class="h">3 hrs</span></summary><div class="mod-body"><ul><li>Hosts, clients, servers; tools, resources and prompts</li><li>Build an MCP server that wraps Microsoft Graph and Intune</li><li>Connect it to Copilot Studio and VS Code; secure it against prompt injection</li></ul><div class="lab"><b>Lab:</b> run an Intune MCP server and query your tenant in natural language.</div></div></details>
-    <details><summary>Module 13: Agentic Automation and AI Ops <span class="h">2 hrs</span></summary><div class="mod-body"><ul><li>Planning, tool use, memory and multi-step workflows</li><li>Human-in-the-loop approvals; event-driven AI</li><li>Combining Graph, RAG and MCP into one agent</li></ul><div class="lab"><b>Lab:</b> an agent that finds non-compliant devices, explains why and proposes a fix.</div></div></details>
-    <details><summary>Module 14: Security, Governance and Responsible AI <span class="h">1 hr</span></summary><div class="mod-body"><ul><li>Prompt injection, data leakage and over-privileged agents</li><li>Purview, sensitivity labels, DLP and Power Platform governance</li><li>Responsible AI, cost management and lifecycle</li></ul><div class="lab"><b>Lab:</b> security-review your own agent and apply the fixes.</div></div></details>
-  </div>
-
-  <div class="phase">
-    <div class="phase-head"><span class="phase-num">Phase 4</span><h3>Capstone</h3><span class="hrs">2 hours live + take-home build</span></div>
-    <details><summary>Module 15: Capstone, AI-Powered IT Operations Assistant <span class="h">2 hrs</span></summary><div class="mod-body"><ul><li>Built during weeks 5 and 6 as a take-home project</li><li>Live sessions for demos, architecture review and personal feedback</li></ul><div class="lab"><b>Deliverable:</b> a working assistant combining Copilot Studio, RAG, MCP or Graph actions and secure Azure automation.</div></div></details>
-  </div>
-</div></section>
-
-<section class="alt" id="schedule"><div class="wrap">
-  <div class="eyebrow">Schedule</div>
-  <h2>Done in 6 weeks: 1 hour a day, 6 days a week</h2>
-  <p class="sub">36 live hours. Lab setup and practice happen between sessions so live time stays focused on concepts and demos.</p>
-  <table>
-    <thead><tr><th>Week</th><th>What you cover</th><th>Hours</th></tr></thead>
-    <tbody>
-      <tr><td class="wk">Week 1</td><td>Intune refresher, PowerShell for engineers</td><td>6</td></tr>
-      <tr><td class="wk">Week 2</td><td>Entra ID and Zero Trust, Graph API deep dive, start Intune automation</td><td>6</td></tr>
-      <tr><td class="wk">Week 3</td><td>Intune automation toolkit, Azure production automation, Graph connectors</td><td>6</td></tr>
-      <tr><td class="wk">Week 4</td><td>AI foundations, Copilot for admins, RAG for IT knowledge</td><td>6</td></tr>
-      <tr><td class="wk">Week 5</td><td>Copilot Studio IT agents, start MCP</td><td>6</td></tr>
-      <tr><td class="wk">Week 6</td><td>Finish MCP, agentic AI Ops, security and responsible AI, capstone demos</td><td>6</td></tr>
-    </tbody>
-  </table>
-</div></section>
-
-<section><div class="wrap">
-  <div class="capstone">
-    <div class="eyebrow" style="color:#d9ccff">Capstone project</div>
-    <h2>Graduate with something you can demo</h2>
-    <p>Design and build an AI-powered IT operations assistant for your workplace, then present the architecture, a live demo and its governance controls.</p>
-    <div class="chips"><span>Self-service device helpdesk agent</span><span>AI compliance analyst with weekly reports</span><span>New-joiner onboarding agent</span></div>
-  </div>
-</div></section>
-
-<section class="alt"><div class="wrap">
-  <div class="eyebrow">The difference</div>
-  <h2>Not another slide-deck course</h2>
-  <table class="vs">
-    <thead><tr><th>Typical courses</th><th>This masterclass</th></tr></thead>
-    <tbody>
-      <tr><td>Portal walkthroughs and slides</td><td>Real-tenant, hands-on labs in every module</td></tr>
-      <tr><td>Intune, Graph and AI taught separately</td><td>One connected journey from Intune to AI agents</td></tr>
-      <tr><td>Theory about AI</td><td>Working Copilot Studio, RAG and MCP builds</td></tr>
-      <tr><td>Scripts you cannot reuse</td><td>A take-home library of production-style code</td></tr>
-      <tr><td>No proof of skill</td><td>A capstone you can show employers and customers</td></tr>
-    </tbody>
-  </table>
-  <div class="grid g3" style="margin-block-start:36px">
-    <div class="card"><div class="icon">▶</div><h3>Recordings</h3><p>Every live session recorded so you never fall behind.</p></div>
-    <div class="card"><div class="icon">&lt;/&gt;</div><h3>Code library</h3><p>Lab guides plus a complete script and code repository.</p></div>
-    <div class="card"><div class="icon">★</div><h3>Certificate</h3><p>Certificate of completion and personal capstone feedback.</p></div>
-  </div>
-</div></section>
-
-<section id="trainer"><div class="wrap">
-  <div class="trainer">
-    <div class="avatar">SN</div>
-    <div>
-      <div class="eyebrow">Your trainer</div>
-      <h2>Sujin Nelladath</h2>
-      <p class="sub" style="margin:0">Lead trainer for the Advanced Intune Automation program, specialising in Intune, PowerShell and Microsoft Graph automation, and now bringing Copilot Studio, RAG and MCP into modern workplace management.</p>
+    <p class="count" id="result-count" aria-live="polite">1 sample</p>
+    <div class="grid" id="samples">
+      <article class="card" data-tool="graph-powershell" data-search="remove primary user corporate device intune graph powershell microsoft entra automation">
+        <span class="badge">Configure</span>
+        <h3><a href="https://github.com/nelladath/script-samples/blob/devpnp_sujinNelladath/scripts/intune-remove-primary-user-of-a-corporate-device/README.md">Remove the primary user of a corporate device</a></h3>
+        <p>Find an Intune-managed device by name and remove its primary user association using Microsoft Graph.</p>
+        <div class="tags"><span>Intune</span><span>Microsoft Graph</span><span>PowerShell</span></div>
+        <div class="card-footer">
+          <span>By Sujin Nelladath</span>
+          <a href="https://github.com/nelladath/script-samples/blob/devpnp_sujinNelladath/scripts/intune-remove-primary-user-of-a-corporate-device/README.md">View source <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
     </div>
-  </div>
-</div></section>
+    <p class="empty" id="empty" hidden>No samples match your search. Try another keyword or tool.</p>
+    <p class="notice">Scripts can change your environment. Review and test them before use. The linked sample removes a device's primary user and is intended for corporate devices.</p>
+  </main>
 
-<section class="alt enroll" id="enroll"><div class="wrap">
-  <div class="card">
-    <div class="eyebrow">Next batch</div>
-    <h2>Reserve your seat</h2>
-    <p class="sub" style="margin-inline:auto">Seats are limited to keep labs hands-on and every participant supported. Corporate and team batches available.</p>
-    <p><b>Start date:</b> [Add next batch date] &nbsp;·&nbsp; <b>Format:</b> Live online, 1 hr/day, 6 days/week</p>
-    <div class="price">[Add program fee]</div>
-    <a class="btn btn-primary" href="mailto:SujinNelladath@CyntaxIn.onmicrosoft.com?subject=Enrollment%3A%20AI-Powered%20Intune%20Masterclass">Email to enroll</a>
-    <p style="margin-block-start:16px;color:var(--muted);font-size:15px">SujinNelladath@CyntaxIn.onmicrosoft.com</p>
-  </div>
-</div></section>
+  <footer>
+    <div class="wrap"><span>Intune Genius &middot; Learn, automate, share.</span><a href="masterclass.html">Explore the masterclass</a></div>
+  </footer>
+  <script>
+    const search = document.getElementById('search');
+    const tool = document.getElementById('tool');
+    const cards = Array.from(document.querySelectorAll('#samples .card'));
+    const count = document.getElementById('result-count');
+    const empty = document.getElementById('empty');
 
-<footer><div class="wrap">© 2026 Sujin Nelladath · AI-Powered Intune &amp; Graph Automation Masterclass</div></footer>
+    function filterSamples() {
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+      for (const card of cards) {
+        const matches = card.dataset.search.includes(query) && (!tool.value || card.dataset.tool === tool.value);
+        card.hidden = !matches;
+        if (matches) visible++;
+      }
+      count.textContent = `${visible} ${visible === 1 ? 'sample' : 'samples'}`;
+      empty.hidden = visible !== 0;
+    }
+
+    search.addEventListener('input', filterSamples);
+    tool.addEventListener('change', filterSamples);
+  </script>
 </body>
 </html>
